@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="todo.tutorials.campustransitapplicationui.ride.RideManagementController">
+    <top>
+        <ToolBar>
+            <Label text="Ride Management"/>
+            <Separator/>
+            <Button text="Refresh" onAction="#loadRides"/>
+        </ToolBar>
+    </top>
+    <center>
+        <SplitPane orientation="VERTICAL">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                </padding>
+                <Label text="Ride Actions" styleClass="header"/>
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Ride ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="rideIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+                    
+                    <Label text="Driver:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="driverCombo" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+                    
+                    <Button fx:id="assignButton" text="Assign Driver" onAction="#assignDriver" 
+                            GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Button fx:id="startButton" text="Start Ride" onAction="#startRide" 
+                            GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Button fx:id="completeButton" text="Complete Ride" onAction="#completeRide" 
+                            GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Button fx:id="cancelButton" text="Cancel Ride" onAction="#cancelRide" 
+                            GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+            </VBox>
+            
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                </padding>
+                <Label text="Ride Status" styleClass="header"/>
+                <TableView fx:id="rideTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="Ride ID" prefWidth="150"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                        <TableColumn fx:id="pickupColumn" text="Pickup" prefWidth="150"/>
+                        <TableColumn fx:id="dropColumn" text="Drop" prefWidth="150"/>
+                        <TableColumn fx:id="fareColumn" text="Fare" prefWidth="100"/>
+                        <TableColumn fx:id="etaColumn" text="ETA" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
+
+
+
+
+
+

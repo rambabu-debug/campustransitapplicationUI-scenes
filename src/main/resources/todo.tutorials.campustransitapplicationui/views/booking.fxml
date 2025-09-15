@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="todo.tutorials.campustransitapplicationui.booking.BookingController">
+    <top>
+        <ToolBar>
+            <TextField fx:id="pickup" promptText="Pickup (lat,lng)" prefWidth="200"/>
+            <TextField fx:id="drop" promptText="Drop (lat,lng)" prefWidth="200"/>
+            <TextField fx:id="pax" promptText="Passengers" prefWidth="100"/>
+            <Button text="Book Now" onAction="#bookNow"/>
+            <Button text="Batch Book" onAction="#batchBook"/>
+            <Button text="SOS" onAction="#sos"/>
+            <Separator/>
+            <Label fx:id="fareLabel" text="Fare: --"/>
+            <Label fx:id="etaLabel" text="ETA: --"/>
+        </ToolBar>
+    </top>
+    <center>
+        <AnchorPane fx:id="mapPane"/>
+    </center>
+</BorderPane>

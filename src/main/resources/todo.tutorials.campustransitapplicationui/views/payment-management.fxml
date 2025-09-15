@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="todo.tutorials.campustransitapplicationui.payment.PaymentManagementController">
+    <top>
+        <ToolBar>
+            <Label text="Payment Management"/>
+            <Separator/>
+            <Button text="Refresh" onAction="#loadPayments"/>
+        </ToolBar>
+    </top>
+    <center>
+        <SplitPane orientation="VERTICAL">
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                </padding>
+                <Label text="Payment Actions" styleClass="header"/>
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Ride ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="rideIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+                    
+                    <Label text="Amount (cents):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="amountField" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200"/>
+                    
+                    <Button text="Initiate Payment" onAction="#initiatePayment" 
+                            GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    
+                    <Separator GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+                    
+                    <Label text="Payment ID:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <TextField fx:id="paymentIdField" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="200"/>
+                    
+                    <Button text="Mark Success" onAction="#markSuccess" 
+                            GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <Button text="Mark Failed" onAction="#markFailed" 
+                            GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                </GridPane>
+            </VBox>
+            
+            <VBox spacing="10">
+                <padding>
+                    <Insets top="10.0" right="10.0" bottom="10.0" left="10.0"/>
+                </padding>
+                <Label text="Payment History" styleClass="header"/>
+                <TableView fx:id="paymentTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="idColumn" text="Payment ID" prefWidth="150"/>
+                        <TableColumn fx:id="rideIdColumn" text="Ride ID" prefWidth="150"/>
+                        <TableColumn fx:id="amountColumn" text="Amount" prefWidth="100"/>
+                        <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                        <TableColumn fx:id="providerColumn" text="Provider" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
+
+
+
+
+
+

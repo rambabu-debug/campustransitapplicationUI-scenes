@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox spacing="20" alignment="CENTER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="todo.tutorials.campustransitapplicationui.auth.LoginController" styleClass="login-container">
+    <padding>
+        <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+    </padding>
+    
+    <!-- Header -->
+    <VBox alignment="CENTER" spacing="10">
+        <Label text="🚌" styleClass="app-icon" style="-fx-font-size: 48px;"/>
+        <Label text="Campus Transit" styleClass="app-title" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+        <Label text="Management System" styleClass="app-subtitle" style="-fx-font-size: 16px; -fx-text-fill: #666;"/>
+    </VBox>
+    
+    <!-- Login Form -->
+    <VBox spacing="15" alignment="CENTER" styleClass="login-form">
+        <TextField fx:id="email" promptText="Enter your email" prefWidth="280" styleClass="login-field"/>
+        <PasswordField fx:id="password" promptText="Enter your password" prefWidth="280" styleClass="login-field"/>
+        
+        <!-- Status and Progress -->
+        <VBox alignment="CENTER" spacing="10">
+            <ProgressIndicator fx:id="progressIndicator" prefWidth="30" prefHeight="30"/>
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+        </VBox>
+        
+        <Button fx:id="signInButton" text="Sign In" onAction="#signIn" 
+                prefWidth="280" prefHeight="40" styleClass="login-button"/>
+    </VBox>
+    
+    <!-- Footer -->
+    <VBox alignment="CENTER" spacing="5">
+        <Label text="Welcome to Campus Transit Management" styleClass="footer-text" style="-fx-text-fill: #888;"/>
+        <Label text="Secure • Reliable • Efficient" styleClass="footer-text" style="-fx-text-fill: #aaa; -fx-font-size: 12px;"/>
+        <Hyperlink text="Create an account" onAction="#goToSignup"/>
+    </VBox>
+</VBox>

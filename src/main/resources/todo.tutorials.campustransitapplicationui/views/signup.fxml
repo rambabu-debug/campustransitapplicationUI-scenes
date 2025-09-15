@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox spacing="20" alignment="CENTER" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="todo.tutorials.campustransitapplicationui.auth.SignupController" styleClass="login-container">
+    <padding>
+        <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+    </padding>
+
+    <VBox alignment="CENTER" spacing="10">
+        <Label text="Create Account" styleClass="app-title" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    </VBox>
+
+    <VBox spacing="12" alignment="CENTER">
+        <TextField fx:id="email" promptText="Email" prefWidth="280"/>
+        <PasswordField fx:id="password" promptText="Password" prefWidth="280"/>
+        <PasswordField fx:id="confirm" promptText="Confirm Password" prefWidth="280"/>
+        <ComboBox fx:id="role" promptText="Role" prefWidth="280"/>
+
+        <VBox alignment="CENTER" spacing="10">
+            <ProgressIndicator fx:id="progress" prefWidth="30" prefHeight="30"/>
+            <Label fx:id="status"/>
+        </VBox>
+
+        <Button text="Sign Up" onAction="#signup" prefWidth="280" prefHeight="40"/>
+        <Hyperlink text="Already have an account? Sign in" onAction="#goToLogin"/>
+    </VBox>
+</VBox>
+
+

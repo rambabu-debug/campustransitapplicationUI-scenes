@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="todo.tutorials.campustransitapplicationui.dashboard.DashboardController">
+    <top>
+        <VBox styleClass="header-container">
+            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-bar">
+                <VBox alignment="CENTER_LEFT">
+                    <Label fx:id="welcomeLabel" text="Welcome to Campus Transit" styleClass="title"/>
+                    <Label fx:id="timeLabel" text="Current Time: Loading..." styleClass="time-display"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox alignment="CENTER_RIGHT">
+                    <Label fx:id="statusLabel" text="🟢 System Online" styleClass="status-display"/>
+                    <Button fx:id="logoutBtn" text="🚪 Logout" onAction="#logout" styleClass="logout-button"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox fx:id="dashboardPane" spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+            </padding>
+            <Label text="🚌 Campus Transit Management System" styleClass="header"/>
+            <Label text="Choose an option below to get started" styleClass="subheader"/>
+            
+            <GridPane hgap="25" vgap="25" alignment="CENTER" styleClass="dashboard-grid">
+                <Button fx:id="userManagementBtn" text="👥 User Management" 
+                        onAction="#openUserManagement" prefWidth="220" prefHeight="70"
+                        styleClass="dashboard-button" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Button fx:id="driverManagementBtn" text="🚗 Driver Management" 
+                        onAction="#openDriverManagement" prefWidth="220" prefHeight="70"
+                        styleClass="dashboard-button" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Button fx:id="rideManagementBtn" text="🚌 Ride Management" 
+                        onAction="#openRideManagement" prefWidth="220" prefHeight="70"
+                        styleClass="dashboard-button" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                <Button fx:id="paymentManagementBtn" text="💳 Payment Management"
+                        onAction="#openPaymentManagement" prefWidth="220" prefHeight="70"
+                        styleClass="dashboard-button" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Button fx:id="ratingManagementBtn" text="⭐ Rating Management" 
+                        onAction="#openRatingManagement" prefWidth="220" prefHeight="70"
+                        styleClass="dashboard-button" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Button fx:id="bookingBtn" text="🎫 Book a Ride" 
+                        onAction="#openBooking" prefWidth="220" prefHeight="70"
+                        styleClass="dashboard-button booking-button" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>
+
+
+
+
+
+
